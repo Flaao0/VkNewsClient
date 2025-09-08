@@ -14,23 +14,28 @@ import androidx.compose.ui.platform.LocalContext
 private val DarkColorScheme = darkColorScheme(
     primary = Black900,
     secondary = Black900,
-    background = Color(0xFF000000),
-    surface = Color(0xFFFFFBFE),
     onPrimary = Color.White,
     onSecondary = Black500,
     onBackground = Color.White,
-    onSurface = Color(0xFF1C1B1F),
+    surface = Black900,
+    onSurface = Color.White,
+    secondaryContainer = Black900,
+    onSecondaryContainer = Color.White,
+    onSurfaceVariant = Black500
+
+
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Color.White,
     secondary = Color.White,
-    background = Color(0xFFF5F5F5),
-    surface = Color(0xFFFFFBFE),
     onPrimary = Black900,
     onSecondary = Black500,
     onBackground = Color.Black,
-    onSurface = Color(0xFF1C1B1F),
+    onSurface = Black900,
+    secondaryContainer = Color.White,
+    onSecondaryContainer = Black900,
+    onSurfaceVariant = Black500
 )
 
 @Composable
@@ -38,7 +43,7 @@ fun VkNewsClientTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
     dynamicColor: Boolean = false,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
@@ -51,8 +56,6 @@ fun VkNewsClientTheme(
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
+        colorScheme = colorScheme, typography = Typography, content = content
     )
 }
